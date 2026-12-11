@@ -573,7 +573,8 @@ const KANJI = [
 {k:"耳",mean:"oreille",on:[["ジ"]],kun:[["みみ"]],ex:[["耳","みみ","oreille"],["耳鼻科","じびか","ORL"]]},
 {k:"赤",mean:"rouge",on:[["セキ／シャク"]],kun:[["あか／あか.い"]],ex:[["赤い","あかい","rouge (adj.)"],["赤ちゃん","あかちゃん","bébé"]]},
 {k:"青",mean:"bleu, vert",on:[["セイ／ショウ"]],kun:[["あお／あお.い"]],ex:[["青い","あおい","bleu (adj.)"],["青年","せいねん","jeune homme"]]},
-{k:"町",mean:"ville, quartier",on:[["チョウ"]],kun:[["まち"]],ex:[["町","まち","ville, quartier"],["町長","ちょうちょう","maire (de ville)"]]}
+{k:"町",mean:"ville, quartier",on:[["チョウ"]],kun:[["まち"]],ex:[["町","まち","ville, quartier"],["町長","ちょうちょう","maire (de ville)"]]},
+{k:"王",mean:"roi",on:[["オウ"]],kun:[["—"]],ex:[["王様","おうさま","roi"],["女王","じょおう","reine"]]}
 ];
 
 /* ---------- Liste : un exemple par lecture ----------
@@ -696,7 +697,8 @@ const LISTE = {
   "耳":[["耳[みみ]","oreille"],["耳鼻科[じびか]","ORL"]],
   "赤":[["赤[あか]い","rouge"],["赤十字[せきじゅうじ]","Croix-Rouge"]],
   "青":[["青[あお]い","bleu"],["青年[せいねん]","jeune homme"]],
-  "町":[["町[まち]","ville, quartier"],["町長[ちょうちょう]","maire (de ville)"]]
+  "町":[["町[まち]","ville, quartier"],["町長[ちょうちょう]","maire (de ville)"]],
+  "王":[null,["王様[おうさま]","roi"]]
 };
 function furi(s){return s.replace(/([一-龯々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');}
 function exCell(e){
@@ -717,7 +719,7 @@ function renderList(){
    ACQUIS : ajoute ici un kanji quand tu le maîtrises.
    HORS_N5 : kanji de la liste qui ne font pas partie du N5 (liste usuelle à 103). */
 const ACQUIS="日山土木目口金川水田月手一二三四五六七八九十人車火左右空男女子天上文休中見石力大字名夕百円下虫千学校先生気糸村正白音花";
-const HORS_N5="田石力字夕虫糸村正音文赤青町";
+const HORS_N5="田石力字夕虫糸村正音文赤青町王";
 let filter='all';
 function inFilter(d){
   switch(filter){

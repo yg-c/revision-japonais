@@ -14,23 +14,24 @@
 <link rel="stylesheet" href="cartes.css">
 <style>
   /* Propre à la page kanji (le reste vient de cartes.css) */
-  .card{aspect-ratio:5/7;min-height:244px;}
+  .card{aspect-ratio:5/8;min-height:270px;}
   .front{justify-content:center;}
   .front .ji{font-size:78px;font-weight:700;line-height:1;}
-  .back{justify-content:flex-start;gap:0;}
-  .back .ji-mini{font-size:30px;font-weight:700;text-align:center;line-height:1;margin-bottom:6px;}
-  .back .meaning{text-align:center;font-size:13px;font-weight:700;color:var(--vermilion);margin-bottom:9px;}
-  .reading{margin:5px 0;}
+  /* Dos : tailles en em, pour que fitBacks() réduise le texte des fiches trop remplies */
+  .back{justify-content:flex-start;gap:0;font-size:13px;padding:12px 12px 10px;}
+  .back .ji-mini{font-size:2.3em;font-weight:700;text-align:center;line-height:1;margin-bottom:.2em;}
+  .back .meaning{text-align:center;font-size:1em;font-weight:700;color:var(--vermilion);margin-bottom:.6em;}
+  .reading{margin:.35em 0;}
   .reading .tag{
-    display:inline-block;font-size:9px;font-weight:700;letter-spacing:.08em;
+    display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.08em;
     padding:1px 6px;border-radius:6px;vertical-align:middle;margin-right:5px;
   }
   .reading.on .tag{background:var(--vermilion);color:#fff;}
   .reading.kun .tag{background:var(--ink);color:var(--paper);}
-  .reading .val{font-size:14px;}
-  .ex{margin-top:8px;padding-top:7px;border-top:2px dashed var(--line);font-size:12.5px;line-height:1.5;}
+  .reading .val{font-size:1.08em;}
+  .ex{margin-top:.6em;padding-top:.5em;border-top:2px dashed var(--line);font-size:.96em;line-height:1.5;}
   .ex b{color:var(--vermilion);font-weight:700;}
-  .ex .fr{color:var(--muted);font-size:11.5px;}
+  .ex .fr{color:var(--muted);font-size:.92em;}
   .empty{color:var(--muted);padding:40px var(--pad);font-weight:700;}
 
   /* ---- Onglets Fiches / Liste / Quiz ---- */
@@ -536,9 +537,24 @@ function render(){
     card.addEventListener('click',()=>card.classList.toggle('flip'));
     grid.appendChild(card);
   });
+  fitBacks();
   const nf=filteredKeys().length;
   document.getElementById('count').textContent=(nf===KANJI.length?KANJI.length:nf+' / '+KANJI.length)+' kanji';
 }
+
+/* Réduit le texte du dos des fiches trop remplies jusqu'à ce que tout tienne
+   (de 13px à 9px ; en dessous, le dos défile). */
+function fitBacks(){
+  document.querySelectorAll('#grid .back').forEach(b=>{
+    let s=13;
+    b.style.fontSize='';b.style.overflowY='';
+    while(b.scrollHeight>b.clientHeight&&s>9){s-=.5;b.style.fontSize=s+'px';}
+    if(b.scrollHeight>b.clientHeight)b.style.overflowY='auto';
+  });
+}
+let fitTimer;
+window.addEventListener('resize',()=>{clearTimeout(fitTimer);fitTimer=setTimeout(fitBacks,150);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBacks);
 
 document.getElementById('flipAll').addEventListener('click',function(){
   this.classList.toggle('on');

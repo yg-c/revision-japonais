@@ -32,7 +32,7 @@
 .sec-kanji{--accent:var(--c-kanji);--sheet:#fff3c4;}
 .sec-verbes{--accent:var(--c-verbes);}
 .sec-adjectifs{--accent:var(--c-adjectifs);--sheet:#c9f1e4;}
-.sec-vocabulaire{--accent:var(--c-vocabulaire);--sheet:#d5e5ff;}
+.sec-vocabulaire{--accent:var(--c-vocabulaire);}   /* fiches blanches : les dessins sont en couleur */
 .sec-grammaire{--accent:var(--c-grammaire);}
 .sec-particules{--accent:var(--c-particules);}
 .sec-compteurs{--accent:var(--c-compteurs);}

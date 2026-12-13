@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japonais">
+<meta name="theme-color" content="#fffbf2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<title>Compteurs</title>
+<link rel="stylesheet" href="cartes.css">
+<link rel="stylesheet" href="grammaire.css">
+<style>
+  /* Tableau 1 à 10 d'un compteur ; en rouge, les lectures irrégulières */
+  .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:8px 0 4px;}
+  @media (min-width:560px){.nums{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row;}}
+  .nums div{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:17px;}
+  .nums .n{flex:none;min-width:2.2em;font-size:13px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .nums .irr,.q .irr{color:var(--vermilion);font-weight:700;}
+  .q{margin:10px 0 0;font-size:15px;}
+  .q b{font-size:17px;}
+  .point > summary .use{display:block;font-size:13.5px;font-weight:500;color:var(--muted);}
+  #lesson .num{width:40px;height:40px;font-size:20px;}
+</style>
+</head>
+<body class="sec-compteurs">
+<header>
+  <a class="home" href="index.html" aria-label="Accueil"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+  <h1>Compteurs</h1>
+  <span class="seal">助数詞</span>
+</header>
+
+<main id="lesson"></main>
+
+<script>
+/* Compteurs : un volet par compteur.
+   r   : lectures de 1 à 10 ; * devant = lecture irrégulière (affichée en rouge)
+   plus: autres nombres à retenir [nombre, lecture]
+   q   : mot interrogatif ; ex : phrase d'exemple [japonais avec furigana, français] */
+const COMPTEURS = [
+{c:"つ",t:"つ",use:"objets en général (série japonaise, de 1 à 10)",
+ r:["ひとつ","ふたつ","みっつ","よっつ","いつつ","むっつ","ななつ","やっつ","ここのつ","とお"],q:"いくつ",
+ ex:["りんごを三[みっ]つください。","Trois pommes, s'il vous plaît."]},
+{c:"人",t:"人 (にん)",use:"personnes",
+ r:["*ひとり","*ふたり","さんにん","*よにん","ごにん","ろくにん","ななにん","はちにん","きゅうにん","じゅうにん"],q:"なんにん",
+ ex:["家族[かぞく]は四人[よにん]です。","Nous sommes quatre dans ma famille."]},
+{c:"本",t:"本 (ほん)",use:"objets longs : stylos, bouteilles, parapluies, arbres",
+ r:["*いっぽん","にほん","*さんぼん","よんほん","ごほん","*ろっぽん","ななほん","*はっぽん","きゅうほん","*じゅっぽん"],q:"*なんぼん",
+ ex:["ペンを二本[にほん]買[か]いました。","J'ai acheté deux stylos."]},
+{c:"枚",t:"枚 (まい)",use:"objets plats : feuilles, timbres, billets, chemises",
+ r:["いちまい","にまい","さんまい","よんまい","ごまい","ろくまい","ななまい","はちまい","きゅうまい","じゅうまい"],q:"なんまい",
+ ex:["切手[きって]を五枚[ごまい]ください。","Cinq timbres, s'il vous plaît."]},
+{c:"台",t:"台 (だい)",use:"machines et véhicules : voitures, vélos, ordinateurs",
+ r:["いちだい","にだい","さんだい","よんだい","ごだい","ろくだい","ななだい","はちだい","きゅうだい","じゅうだい"],q:"なんだい",
+ ex:["車[くるま]が二台[にだい]あります。","Il y a deux voitures."]},
+{c:"冊",t:"冊 (さつ)",use:"livres, cahiers, magazines",
+ r:["*いっさつ","にさつ","さんさつ","よんさつ","ごさつ","ろくさつ","ななさつ","*はっさつ","きゅうさつ","*じゅっさつ"],q:"なんさつ",
+ ex:["本[ほん]を三冊[さんさつ]読[よ]みました。","J'ai lu trois livres."]},
+{c:"杯",t:"杯 (はい)",use:"verres, tasses, bols",
+ r:["*いっぱい","にはい","*さんばい","よんはい","ごはい","*ろっぱい","ななはい","*はっぱい","きゅうはい","*じゅっぱい"],q:"*なんばい",
+ ex:["コーヒーを一杯[いっぱい]飲[の]みます。","Je bois une tasse de café."]},
+{c:"匹",t:"匹 (ひき)",use:"petits animaux : chats, chiens, poissons, insectes",
+ r:["*いっぴき","にひき","*さんびき","よんひき","ごひき","*ろっぴき","ななひき","*はっぴき","きゅうひき","*じゅっぴき"],q:"*なんびき",
+ ex:["猫[ねこ]が二匹[にひき]います。","Il y a deux chats."]},
+{c:"個",t:"個 (こ)",use:"petits objets : œufs, fruits, gommes",
+ r:["*いっこ","にこ","さんこ","よんこ","ごこ","*ろっこ","ななこ","*はっこ","きゅうこ","*じゅっこ"],q:"なんこ",
+ ex:["卵[たまご]を六個[ろっこ]買[か]います。","J'achète six œufs."]},
+{c:"回",t:"回 (かい)",use:"nombre de fois",
+ r:["*いっかい","にかい","さんかい","よんかい","ごかい","*ろっかい","ななかい","*はっかい","きゅうかい","*じゅっかい"],q:"なんかい",
+ ex:["一週間[いっしゅうかん]に二回[にかい]泳[およ]ぎます。","Je nage deux fois par semaine."]},
+{c:"階",t:"階 (かい)",use:"étages (一階 = le rez-de-chaussée)",
+ r:["*いっかい","にかい","*さんがい","よんかい","ごかい","*ろっかい","ななかい","*はっかい","きゅうかい","*じゅっかい"],q:"*なんがい",
+ ex:["教室[きょうしつ]は三階[さんがい]です。","La salle de classe est au deuxième étage."]},
+{c:"歳",t:"歳 (さい)",use:"âge",
+ r:["*いっさい","にさい","さんさい","よんさい","ごさい","ろくさい","ななさい","*はっさい","きゅうさい","*じゅっさい"],plus:[[20,"*はたち"]],q:"なんさい",
+ ex:["妹[いもうと]は八歳[はっさい]です。","Ma petite sœur a huit ans."]},
+{c:"時",t:"時 (じ)",use:"heures",
+ r:["いちじ","にじ","さんじ","*よじ","ごじ","ろくじ","*しちじ","はちじ","*くじ","じゅうじ"],plus:[[11,"じゅういちじ"],[12,"じゅうにじ"]],q:"なんじ",
+ ex:["毎朝[まいあさ]七時[しちじ]に起[お]きます。","Je me lève à 7 heures tous les matins."]},
+{c:"分",t:"分 (ふん)",use:"minutes",
+ r:["*いっぷん","にふん","*さんぷん","*よんぷん","ごふん","*ろっぷん","ななふん","*はっぷん","きゅうふん","*じゅっぷん"],plus:[[30,"さんじゅっぷん／はん"]],q:"*なんぷん",
+ ex:["駅[えき]まで歩[ある]いて十分[じゅっぷん]です。","La gare est à dix minutes à pied."]},
+{c:"日",t:"日 (にち／か)",use:"jours du mois (11 et au-delà : nombre + にち, sauf 14, 20 et 24)",
+ r:["*ついたち","*ふつか","*みっか","*よっか","*いつか","*むいか","*なのか","*ようか","*ここのか","*とおか"],plus:[[14,"*じゅうよっか"],[20,"*はつか"],[24,"*にじゅうよっか"]],q:"なんにち",
+ ex:["誕生日[たんじょうび]は四月[しがつ]二十日[はつか]です。","Mon anniversaire est le 20 avril."]},
+{c:"月",t:"月 (がつ)",use:"mois de l'année",
+ r:["いちがつ","にがつ","さんがつ","*しがつ","ごがつ","ろくがつ","*しちがつ","はちがつ","*くがつ","じゅうがつ"],plus:[[11,"じゅういちがつ"],[12,"じゅうにがつ"]],q:"なんがつ",
+ ex:["九月[くがつ]に日本[にほん]へ行[い]きます。","En septembre, je vais au Japon."]},
+{c:"円",t:"円 (えん)",use:"prix en yens",
+ r:["いちえん","にえん","さんえん","*よえん","ごえん","ろくえん","ななえん","はちえん","きゅうえん","じゅうえん"],plus:[[100,"ひゃくえん"],[1000,"せんえん"],[10000,"いちまんえん"]],q:"いくら",
+ ex:["この本[ほん]は千円[せんえん]です。","Ce livre coûte mille yens."]}
+];
+function ruby(s){return s.replace(/([一-鿿々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');}
+function lect(s){return s[0]==='*'?`<span class="irr">${s.slice(1)}</span>`:`<span>${s}</span>`;}
+document.getElementById('lesson').innerHTML=`<section class="goals">
+    <h2>Comment compter</h2>
+    <div class="jp">${ruby('りんごを三[みっ]つ買[か]います。')}</div>
+    <div class="fr">Le nombre et son compteur se placent après la particule, juste avant le verbe. En rouge : les lectures irrégulières, à apprendre par cœur.</div>
+  </section>`+COMPTEURS.map(k=>{
+  const cells=k.r.map((r,i)=>[i+1,r]).concat(k.plus||[]).map(([n,r])=>`<div><span class="n">${n}</span>${lect(r)}</div>`).join('');
+  return `<details class="point">
+    <summary><span class="num">${k.c}</span><span class="ttl">${k.t}<span class="use">${k.use}</span></span></summary>
+    <div class="body">
+      <div class="nums">${cells}</div>
+      <p class="q">Combien ? <b>${lect(k.q)}</b></p>
+      <h4>Exemple</h4>
+      <div class="jp">${ruby(k.ex[0])}</div><div class="fr">${k.ex[1]}</div>
+    </div>
+  </details>`;}).join('');
+</script>
+</body>
+</html>

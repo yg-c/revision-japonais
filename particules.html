@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japonais">
+<meta name="theme-color" content="#fffbf2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<title>Particules</title>
+<link rel="stylesheet" href="cartes.css">
+<link rel="stylesheet" href="grammaire.css">
+</head>
+<body class="sec-particules">
+<header>
+  <a class="home" href="index.html" aria-label="Accueil"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+  <h1>Particules</h1>
+  <span class="seal">助詞</span>
+</header>
+
+<main id="lesson"></main>
+
+<script>
+/* Même format que les fiches de grammaire (voir grammaire.js), une particule par volet.
+   {p:は} met la particule en couleur. */
+const LESSON = {
+points:[
+{
+  title:"は — le thème",
+  struct:["N {p:は} …"],
+  expl:"Marque le <b>thème</b> : ce dont on parle. Elle s'écrit は mais se prononce « wa ». Elle sert aussi à <b>opposer</b> deux éléments.",
+  ex:[
+    {jp:"私[わたし]{p:は}学生[がくせい]です。",fr:"Je suis étudiant."},
+    {jp:"今日[きょう]{p:は}暑[あつ]いです。",fr:"Aujourd'hui, il fait chaud."},
+    {jp:"肉[にく]{p:は}食[た]べますが、魚[さかな]{p:は}食[た]べません。",fr:"Je mange de la viande, mais pas de poisson."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"これ（　）何[なん]ですか。",a:"これ{p:は}何[なん]ですか。",fr:"Qu'est-ce que c'est ?"}
+  ]}
+},
+{
+  title:"が — le sujet",
+  struct:["N {p:が} あります／います","N {p:が} 好[す]きです／上手[じょうず]です／分[わ]かります","だれ／何[なに] {p:が} …"],
+  expl:"Marque le <b>sujet</b> : ce qui existe (あります／います), ce qu'on aime, sait faire ou comprend, et le mot interrogatif quand il est sujet. Elle sert aussi à décrire une partie d'un tout : A は B が …",
+  ex:[
+    {jp:"机[つくえ]の上[うえ]に本[ほん]{p:が}あります。",fr:"Il y a un livre sur le bureau."},
+    {jp:"私[わたし]は音楽[おんがく]{p:が}好[す]きです。",fr:"J'aime la musique."},
+    {jp:"だれ{p:が}来[き]ますか。",fr:"Qui vient ?"},
+    {jp:"東京[とうきょう]は人[ひと]{p:が}多[おお]いです。",fr:"À Tokyo, il y a beaucoup de monde."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"日本語[にほんご]（　）分[わ]かります。",a:"日本語[にほんご]{p:が}分[わ]かります。",fr:"Je comprends le japonais."}
+  ]}
+},
+{
+  title:"を — l'objet",
+  struct:["N {p:を} V","lieu {p:を} 出[で]ます／降[お]ります／散歩[さんぽ]します"],
+  expl:"Marque le <b>complément d'objet direct</b>. Elle se prononce « o ». Elle marque aussi le lieu qu'on <b>quitte</b> ou qu'on <b>parcourt</b>.",
+  ex:[
+    {jp:"パン{p:を}食[た]べます。",fr:"Je mange du pain."},
+    {jp:"電車[でんしゃ]{p:を}降[お]ります。",fr:"Je descends du train."},
+    {jp:"公園[こうえん]{p:を}散歩[さんぽ]します。",fr:"Je me promène dans le parc."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"毎朝[まいあさ]コーヒー（　）飲[の]みます。",a:"毎朝[まいあさ]コーヒー{p:を}飲[の]みます。",fr:"Je bois du café tous les matins."}
+  ]}
+},
+{
+  title:"に — le point précis",
+  struct:["heure／date {p:に} V","lieu {p:に} 行[い]きます／来[き]ます／帰[かえ]ります","lieu {p:に} あります／います","personne {p:に} 会[あ]います／あげます","véhicule {p:に} 乗[の]ります"],
+  expl:"Désigne un <b>point précis</b> : le moment (heure, jour, date), la destination, l'endroit où quelque chose se trouve, la personne visée, ce dans quoi on monte. Pas de に après 今日, 明日, 毎日, 今.",
+  ex:[
+    {jp:"七時[しちじ]{p:に}起[お]きます。",fr:"Je me lève à 7 heures."},
+    {jp:"来年[らいねん]日本[にほん]{p:に}行[い]きます。",fr:"L'année prochaine, je vais au Japon."},
+    {jp:"猫[ねこ]はいすの下[した]{p:に}います。",fr:"Le chat est sous la chaise."},
+    {jp:"友達[ともだち]{p:に}会[あ]います。",fr:"Je vois un ami."},
+    {jp:"バス{p:に}乗[の]ります。",fr:"Je monte dans le bus."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"日曜日[にちようび]（　）映画[えいが]を見[み]ます。",a:"日曜日[にちようび]{p:に}映画[えいが]を見[み]ます。",fr:"Dimanche, je regarde un film."},
+    {prompt:"トイレは二階[にかい]（　）あります。",a:"トイレは二階[にかい]{p:に}あります。",fr:"Les toilettes sont au premier étage."}
+  ]}
+},
+{
+  title:"で — le lieu de l'action, le moyen",
+  struct:["lieu {p:で} V (action)","moyen {p:で} V"],
+  expl:"Marque l'endroit où se déroule une <b>action</b> (à comparer avec に, l'endroit où l'on <b>se trouve</b>), et le <b>moyen</b> : transport, outil, langue.",
+  ex:[
+    {jp:"図書館[としょかん]{p:で}勉強[べんきょう]します。",fr:"J'étudie à la bibliothèque."},
+    {jp:"電車[でんしゃ]{p:で}学校[がっこう]へ行[い]きます。",fr:"Je vais à l'école en train."},
+    {jp:"はし{p:で}食[た]べます。",fr:"Je mange avec des baguettes."},
+    {jp:"日本語[にほんご]{p:で}話[はな]します。",fr:"Je parle en japonais."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"レストラン（　）昼[ひる]ごはんを食[た]べます。",a:"レストラン{p:で}昼[ひる]ごはんを食[た]べます。",fr:"Je déjeune au restaurant."}
+  ]}
+},
+{
+  title:"へ — la direction",
+  struct:["lieu {p:へ} 行[い]きます／来[き]ます／帰[かえ]ります"],
+  expl:"Marque la <b>direction</b> d'un déplacement. Elle s'écrit へ mais se prononce « e ». Avec ces verbes, に est aussi possible.",
+  ex:[
+    {jp:"来年[らいねん]日本[にほん]{p:へ}行[い]きます。",fr:"L'année prochaine, je vais au Japon."},
+    {jp:"うち{p:へ}帰[かえ]ります。",fr:"Je rentre à la maison."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"明日[あした]京都[きょうと]（　）行[い]きます。",a:"明日[あした]京都[きょうと]{p:へ}行[い]きます。",fr:"Demain, je vais à Kyoto. (に est aussi correct.)"}
+  ]}
+},
+{
+  title:"と — et, avec",
+  struct:["N1 {p:と} N2","personne {p:と} V"],
+  expl:"Relie deux noms dans une liste <b>complète</b> (« A et B »), et marque la personne <b>avec</b> qui on fait quelque chose.",
+  ex:[
+    {jp:"パン{p:と}卵[たまご]を食[た]べます。",fr:"Je mange du pain et des œufs."},
+    {jp:"友達[ともだち]{p:と}映画[えいが]を見[み]ます。",fr:"Je regarde un film avec un ami."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"家族[かぞく]（　）旅行[りょこう]します。",a:"家族[かぞく]{p:と}旅行[りょこう]します。",fr:"Je voyage avec ma famille."}
+  ]}
+},
+{
+  title:"も — aussi",
+  struct:["N {p:も} …","N1 {p:も} N2 {p:も} …","何[なに] {p:も} + négation"],
+  expl:"Signifie <b>aussi</b>. Elle <b>remplace</b> は, が et を. Répétée : « et A et B ». Avec un mot interrogatif et une négation : « rien », « personne ».",
+  ex:[
+    {jp:"私[わたし]{p:も}学生[がくせい]です。",fr:"Moi aussi, je suis étudiant."},
+    {jp:"肉[にく]{p:も}魚[さかな]{p:も}好[す]きです。",fr:"J'aime la viande comme le poisson."},
+    {jp:"何[なに]{p:も}食[た]べません。",fr:"Je ne mange rien."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"田中[たなか]さんは先生[せんせい]です。山田[やまだ]さん（　）先生[せんせい]です。",a:"山田[やまだ]さん{p:も}先生[せんせい]です。",fr:"M. Tanaka est professeur. M. Yamada aussi."}
+  ]}
+},
+{
+  title:"の — de",
+  struct:["N1 {p:の} N2"],
+  expl:"Relie deux noms : le premier <b>précise</b> le second (possession, appartenance, matière, position). Le second nom peut être sous-entendu.",
+  ex:[
+    {jp:"私[わたし]{p:の}本[ほん]",fr:"mon livre"},
+    {jp:"日本語[にほんご]{p:の}先生[せんせい]",fr:"le professeur de japonais"},
+    {jp:"机[つくえ]{p:の}上[うえ]",fr:"sur le bureau"},
+    {jp:"この傘[かさ]は私[わたし]{p:の}です。",fr:"Ce parapluie est le mien."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"これはだれ（　）かばんですか。",a:"これはだれ{p:の}かばんですか。",fr:"À qui est ce sac ?"}
+  ]}
+},
+{
+  title:"から・まで — de… à…",
+  struct:["N {p:から} N {p:まで}"],
+  expl:"から marque le <b>point de départ</b>, まで le <b>point d'arrivée</b>, dans le temps comme dans l'espace. On peut les employer séparément.",
+  ex:[
+    {jp:"九時[くじ]{p:から}五時[ごじ]{p:まで}働[はたら]きます。",fr:"Je travaille de 9 heures à 17 heures."},
+    {jp:"うち{p:から}駅[えき]{p:まで}歩[ある]きます。",fr:"Je marche de la maison à la gare."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"銀行[ぎんこう]は九時[くじ]（　）三時[さんじ]（　）です。",a:"銀行[ぎんこう]は九時[くじ]{p:から}三時[さんじ]{p:まで}です。",fr:"La banque est ouverte de 9 heures à 15 heures."}
+  ]}
+},
+{
+  title:"や — et (entre autres)",
+  struct:["N1 {p:や} N2 （など）"],
+  expl:"Relie des noms dans une liste <b>incomplète</b> : « A, B, etc. ». À comparer avec と, qui donne la liste complète.",
+  ex:[
+    {jp:"机[つくえ]の上[うえ]に本[ほん]{p:や}ペンがあります。",fr:"Sur le bureau, il y a des livres, des stylos, etc."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"スーパーで野菜[やさい]（　）果物[くだもの]などを買[か]います。",a:"スーパーで野菜[やさい]{p:や}果物[くだもの]などを買[か]います。",fr:"Au supermarché, j'achète des légumes, des fruits, etc."}
+  ]}
+},
+{
+  title:"か — la question, ou",
+  struct:["phrase {p:か}。","N1 {p:か} N2"],
+  expl:"En fin de phrase, transforme la phrase en <b>question</b>. Entre deux noms, signifie <b>ou</b>.",
+  ex:[
+    {jp:"これは本[ほん]です{p:か}。",fr:"Est-ce un livre ?"},
+    {jp:"コーヒー{p:か}紅茶[こうちゃ]を飲[の]みます。",fr:"Je bois du café ou du thé."}
+  ],
+  drill:{title:"Complète",items:[
+    {prompt:"土曜日[どようび]（　）日曜日[にちようび]に行[い]きます。",a:"土曜日[どようび]{p:か}日曜日[にちようび]に行[い]きます。",fr:"J'y vais samedi ou dimanche."}
+  ]}
+},
+{
+  title:"ね・よ — en fin de phrase",
+  struct:["phrase {p:ね}。","phrase {p:よ}。"],
+  expl:"ね cherche l'<b>accord</b> de l'autre (« n'est-ce pas ? », « hein ? »). よ apporte une <b>information</b> que l'autre ne connaît pas (« tu sais », « je t'assure »).",
+  ex:[
+    {jp:"今日[きょう]は寒[さむ]いです{p:ね}。",fr:"Il fait froid aujourd'hui, hein ?"},
+    {jp:"この店[みせ]はおいしいです{p:よ}。",fr:"Ce restaurant est bon, tu sais."}
+  ]
+}
+]};
+</script>
+<script src="grammaire.js"></script>
+</body>
+</html>

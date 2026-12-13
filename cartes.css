@@ -19,6 +19,8 @@
   --c-adjectifs:#5ad6b0;
   --c-vocabulaire:#7fb2ff;
   --c-grammaire:#c29bff;
+  --c-particules:#ff9f5a;
+  --c-compteurs:#c3e25e;
   --accent:var(--c-kanji);
   --sheet:#ffffff;         /* fond des fiches */
   --bd:2px solid var(--ink);
@@ -32,6 +34,8 @@
 .sec-adjectifs{--accent:var(--c-adjectifs);--sheet:#c9f1e4;}
 .sec-vocabulaire{--accent:var(--c-vocabulaire);--sheet:#d5e5ff;}
 .sec-grammaire{--accent:var(--c-grammaire);}
+.sec-particules{--accent:var(--c-particules);}
+.sec-compteurs{--accent:var(--c-compteurs);}
 /* Couleur des feuilles de verbes (fond des PDF d'origine, en plus vif) */
 .feuille-rose{--sheet:#ffb9c8;}
 .feuille-verte{--sheet:#b9dc8a;}

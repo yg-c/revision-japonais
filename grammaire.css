@@ -1,5 +1,5 @@
 /* Fiche de grammaire (en plus de cartes.css pour l'en-tête et le sélecteur de chapitre) */
-.sec-grammaire header{max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px;}
+.sec-grammaire header,.sec-particules header,.sec-compteurs header{max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px;}
 #lesson{
   max-width:760px;
   margin:0 auto;
@@ -46,12 +46,12 @@
 }
 .point[open] > summary::after{transform:rotate(-135deg) translateY(-3px);}
 .point[open] > summary{border-bottom:1px solid var(--line);}
-.point > summary:hover{background:#f6efff;}
+.point > summary:hover{background:#f4f1ea;background:color-mix(in srgb,var(--accent) 18%,#fff);}
 .point .body{padding:6px 18px 14px;}
 .point h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 2px;}
 
 .struct{
-  background:#efe6ff;border-radius:12px;
+  background:#f1ede4;background:color-mix(in srgb,var(--accent) 28%,#fff);border-radius:12px;
   padding:4px 14px;margin:8px 0 10px;
 }
 .struct .jp{font-size:17px;}

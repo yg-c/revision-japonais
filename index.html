@@ -51,16 +51,6 @@
   .entry .glyph rt{font-size:.26em;font-weight:700;color:var(--ink);}
   .entry .title{font-size:19px;font-weight:900;}
   .entry .desc{margin-top:2px;font-size:13px;line-height:1.3;}
-  .entry.wide{
-    grid-column:span 2;
-    flex-direction:row-reverse;
-    align-items:center;
-    min-height:132px;
-    padding:0 22px;
-  }
-  .entry.wide .glyph{font-size:60px;}
-  .entry.wide .glyph rt{font-size:.22em;}
-  .entry.wide .title{font-size:24px;}
   @media (max-width:360px){.entry .glyph{font-size:36px;}}
 </style>
 </head>
@@ -72,7 +62,7 @@
 </header>
 
 <nav class="menu">
-  <a class="entry wide" href="fiches_kanji.html" style="--c:var(--c-kanji)">
+  <a class="entry" href="fiches_kanji.html" style="--c:var(--c-kanji)">
     <span class="glyph"><ruby>漢字<rt>かんじ</rt></ruby></span>
     <div>
       <div class="title">Kanji</div>

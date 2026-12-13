@@ -1,42 +1,41 @@
 /* Fiche de grammaire (en plus de cartes.css pour l'en-tête et le sélecteur de chapitre) */
+.sec-grammaire header{max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px;}
 #lesson{
   max-width:760px;
   margin:0 auto;
   padding:8px 16px 60px;
 }
-#lesson h2,#lesson h3,#lesson h4{font-weight:600;letter-spacing:.04em;}
-#lesson .fr,#lesson .expl,#lesson h4,#lesson summary{
-  font-family:-apple-system,"Helvetica Neue",sans-serif;
-}
+#lesson h2,#lesson h3,#lesson h4{font-weight:900;}
 #lesson .jp{font-size:18px;line-height:2.1;color:var(--ink);}
-#lesson rt{font-size:.5em;color:#5f574c;}
+#lesson rt{font-size:.5em;}
 #lesson .fr{font-size:13.5px;line-height:1.45;color:var(--muted);margin:-2px 0 4px;}
 
 .goals,.point{
   background:var(--card);
-  border:1px solid var(--line);
-  border-radius:14px;
-  box-shadow:0 4px 14px var(--shadow);
+  border:var(--bd);
+  border-radius:18px;
+  box-shadow:var(--drop);
   padding:16px 18px 14px;
-  margin:16px 0;
+  margin:18px 0;
 }
-.goals h2{font-size:15px;color:var(--seal);margin:0 0 4px;font-family:-apple-system,sans-serif;text-transform:uppercase;letter-spacing:.14em;}
+.goals{background:var(--accent);}
+.goals h2{font-size:14px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.1em;}
+#lesson .goals .fr{color:var(--ink);}
 .goals ol,.point ol,.point ul{margin:0;padding-left:22px;}
 .goals li,.ex li{margin:6px 0;}
 
 .num{
   flex:none;display:inline-flex;align-items:center;justify-content:center;
-  width:24px;height:24px;border-radius:50%;
-  background:var(--seal);color:#f3efe6;
-  font-family:-apple-system,sans-serif;font-size:13px;font-weight:600;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:var(--ink);border:var(--bd);
+  font-size:13px;font-weight:900;
 }
 /* Volets (accordéon) : un par point de grammaire */
-.point{padding:0;margin:10px 0;}
+.point{padding:0;margin:14px 0;overflow:hidden;}
 #lesson .point > summary{
   display:flex;align-items:center;gap:12px;
   padding:14px 18px;cursor:pointer;list-style:none;
-  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
-  font-size:19px;color:var(--sumi);
+  font-size:18px;font-weight:700;color:var(--ink);
 }
 .point > summary::-webkit-details-marker{display:none;}
 .point > summary .ttl{flex:1;}
@@ -47,36 +46,35 @@
 }
 .point[open] > summary::after{transform:rotate(-135deg) translateY(-3px);}
 .point[open] > summary{border-bottom:1px solid var(--line);}
-.point > summary:hover{background:#f6f1e6;border-radius:14px;}
-.point[open] > summary:hover{border-radius:14px 14px 0 0;}
+.point > summary:hover{background:#f6efff;}
 .point .body{padding:6px 18px 14px;}
-.point h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:14px 0 2px;}
+.point h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 2px;}
 
 .struct{
-  background:#f4efe3;border-left:4px solid var(--gold);border-radius:6px;
-  padding:4px 12px;margin:4px 0 10px;
+  background:#efe6ff;border-radius:12px;
+  padding:4px 14px;margin:8px 0 10px;
 }
 .struct .jp{font-size:17px;}
 .expl{font-size:14.5px;line-height:1.55;color:var(--sumi);margin:6px 0;}
 
-.drill{border-top:1px dashed var(--line);margin-top:14px;}
+.drill{border-top:2px dashed var(--line);margin-top:14px;}
 .drill li{margin:10px 0;}
 .drill .prompt{line-height:2;}
 .drill details{margin:2px 0 0;}
 .drill summary{
   display:inline-block;cursor:pointer;list-style:none;
-  font-size:12.5px;color:var(--seal);
-  border:1px solid var(--line);border-radius:999px;padding:3px 12px;
+  font-size:13px;font-weight:700;color:var(--ink);
+  border:var(--bd);border-radius:999px;padding:5px 14px;
 }
 .drill summary::-webkit-details-marker{display:none;}
-.drill details[open] summary{background:var(--seal);color:#f3efe6;border-color:var(--seal);}
+.drill details[open] summary{background:var(--ink);color:var(--paper);}
 .drill details > .jp,.drill details > .fr{padding-left:4px;}
 .drill .ans{color:var(--seal);}
 
 /* Sélecteur de chapitre compact : « Chapitre » puis un bouton par numéro */
-.sheets.chapters{align-items:center;gap:5px;}
-.sheets.chapters .lbl{font-size:12.5px;color:var(--muted);letter-spacing:.04em;margin-right:3px;}
-.sheets.chapters a{min-width:34px;padding:6px 0;text-align:center;font-size:14px;letter-spacing:0;}
+.sheets.chapters{align-items:center;gap:6px;max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px;}
+.sheets.chapters .lbl{font-size:13px;font-weight:700;color:var(--muted);margin-right:3px;}
+.sheets.chapters a{min-width:44px;padding:0;font-size:15px;}
 @media (max-width:380px){.sheets.chapters .lbl{display:none;}}
 
 /* Couleurs des diapositives du cours */

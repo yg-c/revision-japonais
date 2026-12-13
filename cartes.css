@@ -267,6 +267,10 @@ rt{font-size:.6em;color:#5f574c;}
   transition:all .2s;
 }
 .sheets a.on{background:var(--seal);color:#f3efe6;border-color:var(--seal);box-shadow:0 2px 6px var(--shadow);}
+/* Sous-menu (2e niveau) : les feuilles, ou les formes de conjugaison */
+.sheets.sous{padding-top:8px;gap:6px;}
+.sheets.sous a{font-size:13px;padding:5px 15px;}
+.sheets.sous a.on{background:var(--sumi);border-color:var(--sumi);}
 
 @media (max-width:430px){
   .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px;}

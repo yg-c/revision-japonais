@@ -1,11 +1,11 @@
 /* Service worker : rend le site utilisable hors ligne (iPad dans l'avion).
  * - install  : enregistre tous les fichiers de ASSETS dans le cache.
- * - fetch    : répond depuis le cache (instantané, marche hors ligne),
- *              puis met la copie à jour en arrière-plan si le réseau répond.
+ * - fetch    : pages, styles et scripts viennent du réseau quand il répond (sinon du cache) ;
+ *              les images viennent du cache, mis à jour en arrière-plan.
  * - activate : supprime les caches des versions précédentes.
  * Quand on ajoute ou renomme une page, un dessin ou un fichier :
  * l'ajouter à ASSETS et augmenter VERSION. */
-const VERSION='2026-12-13-7';
+const VERSION='2026-12-13-8';
 const CACHE='revision-japonais-'+VERSION;
 const ASSETS=[
   './',
@@ -226,11 +226,19 @@ self.addEventListener('fetch',event=>{
   event.respondWith(caches.open(CACHE).then(async cache=>{
     const cached=await cache.match(req,{ignoreSearch:true});
     // 'no-cache' : on redemande toujours le fichier au serveur, sinon le cache HTTP du
-    // navigateur peut rendre une ancienne version qui écraserait la bonne (page neuve + vieux style)
+    // navigateur peut rendre une ancienne version qui écraserait la bonne
     const network=fetch(req.url,{cache:'no-cache'}).then(res=>{
       if(res.ok)cache.put(req,res.clone());
       return res;
     }).catch(()=>null);
+    // Pages, styles et scripts : le réseau d'abord (3 s max), pour ne jamais mélanger
+    // une page neuve avec un vieux style ; la copie en cache sert hors ligne.
+    if(cached&&/\.(html|css|js)$|\/$/.test(new URL(req.url).pathname)){
+      const fresh=await Promise.race([network,new Promise(r=>setTimeout(()=>r(null),3000))]);
+      if(fresh&&fresh.ok)return fresh;
+      event.waitUntil(network);
+      return cached;
+    }
     if(cached){event.waitUntil(network);return cached;}
     const res=await network;
     if(res)return res;

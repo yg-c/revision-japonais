@@ -182,7 +182,13 @@ header .seal{
   transform-style:preserve-3d;
 }
 .card.flip .inner{transform:rotateY(180deg);}
-@media (prefers-reduced-motion:reduce){.inner{transition:none;}}
+/* Firefox ne respecte pas toujours backface-visibility (dessin en mix-blend-mode) :
+   on cache aussi la face qui doit l'être, à mi-retournement. */
+.front,.back{transition:visibility 0s linear .1s;}
+.back{visibility:hidden;}
+.card.flip .front{visibility:hidden;}
+.card.flip .back{visibility:visible;}
+@media (prefers-reduced-motion:reduce){.inner,.front,.back{transition:none;}}
 .face{
   position:absolute;
   inset:0;

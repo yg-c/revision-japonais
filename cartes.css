@@ -178,17 +178,20 @@ header .seal{
 .inner{
   position:absolute;
   inset:0;
-  transition:transform .55s cubic-bezier(.2,.7,.2,1);
-  transform-style:preserve-3d;
+  perspective:1100px;
 }
-.card.flip .inner{transform:rotateY(180deg);}
-/* Firefox ne respecte pas toujours backface-visibility (dessin en mix-blend-mode) :
-   on cache aussi la face qui doit l'être, à mi-retournement. */
-.front,.back{transition:visibility 0s linear .1s;}
-.back{visibility:hidden;}
-.card.flip .front{visibility:hidden;}
-.card.flip .back{visibility:visible;}
-@media (prefers-reduced-motion:reduce){.inner,.front,.back{transition:none;}}
+/* Chaque face tourne séparément (pas de preserve-3d : Firefox aplatit la 3D
+   quand la face contient un dessin en mix-blend-mode, et le dos restait
+   invisible ou le devant apparaissait en miroir). En plus, la face cachée
+   passe en visibility:hidden à mi-retournement. */
+.face{
+  transition:transform .55s cubic-bezier(.2,.7,.2,1), visibility 0s linear .08s;
+}
+.front{transform:rotateY(0deg);}
+.back{transform:rotateY(180deg);visibility:hidden;}
+.card.flip .front{transform:rotateY(-180deg);visibility:hidden;}
+.card.flip .back{transform:rotateY(0deg);visibility:visible;}
+@media (prefers-reduced-motion:reduce){.face{transition:none;}}
 .face{
   position:absolute;
   inset:0;
@@ -223,7 +226,6 @@ header .seal{
 .front .hint{display:none;}
 
 .back{
-  transform:rotateY(180deg);
   padding:13px 13px 11px;
   background:var(--card);
   justify-content:center;

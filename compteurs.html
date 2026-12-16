@@ -94,7 +94,10 @@ const COMPTEURS = [
  ex:["駅[えき]まで歩[ある]いて十分[じゅっぷん]です。","La gare est à dix minutes à pied."]},
 {c:"日",t:"日 (にち／か)",use:"jours du mois, du 1er au 31 (11 et au-delà : nombre + にち, sauf 14, 20 et 24)",
  r:["*ついたち","*ふつか","*みっか","*よっか","*いつか","*むいか","*なのか","*ようか","*ここのか","*とおか"],plus:[[11,"じゅういちにち"],[12,"じゅうににち"],[13,"じゅうさんにち"],[14,"*じゅうよっか"],[15,"じゅうごにち"],[16,"じゅうろくにち"],[17,"*じゅうしちにち"],[18,"じゅうはちにち"],[19,"*じゅうくにち"],[20,"*はつか"],[21,"にじゅういちにち"],[22,"にじゅうににち"],[23,"にじゅうさんにち"],[24,"*にじゅうよっか"],[25,"にじゅうごにち"],[26,"にじゅうろくにち"],[27,"*にじゅうしちにち"],[28,"にじゅうはちにち"],[29,"*にじゅうくにち"],[30,"さんじゅうにち"],[31,"さんじゅういちにち"]],q:"なんにち",
- ex:["誕生日[たんじょうび]は四月[しがつ]二十日[はつか]です。","Mon anniversaire est le 20 avril."]},
+ ex:[["誕生日[たんじょうび]は四月[しがつ]二十日[はつか]です。","Mon anniversaire est le 20 avril."],
+     ["今日[きょう]は十二月[じゅうにがつ]十六日[じゅうろくにち]です。","Aujourd'hui, c'est le 16 décembre."],
+     ["一日[ついたち]から三日[みっか]まで休[やす]みです。","Je suis en congé du 1er au 3."],
+     ["京都[きょうと]に四日[よっか]いました。","Je suis resté quatre jours à Kyoto (日 compte aussi les jours de durée)."]]},
 {c:"月",t:"月 (がつ)",use:"mois de l'année",
  r:["いちがつ","にがつ","さんがつ","*しがつ","ごがつ","ろくがつ","*しちがつ","はちがつ","*くがつ","じゅうがつ"],plus:[[11,"じゅういちがつ"],[12,"じゅうにがつ"]],q:"なんがつ",
  ex:["九月[くがつ]に日本[にほん]へ行[い]きます。","En septembre, je vais au Japon."]},
@@ -114,6 +117,7 @@ document.getElementById('lesson').innerHTML=`<section class="goals">
     <div class="jp">${ruby('りんごを三[みっ]つ買[か]います。')}</div>
     <div class="fr">Le nombre et son compteur se placent après la particule, juste avant le verbe. En rouge : les lectures irrégulières, à apprendre par cœur.</div>
   </section>`+COMPTEURS.map(k=>{
+  const exs=Array.isArray(k.ex[0])?k.ex:[k.ex];   // un exemple, ou une liste
   const all=k.r.map((r,i)=>[i+1,r]).concat(k.plus||[]);
   const long=all.some(([,r])=>r.replace('*','').length>7);
   const cells=k.r.map((r,i)=>[i+1,r]).concat(k.plus||[]).map(([n,r])=>`<div><span class="n">${n}</span>${lect(r)}</div>`).join('');
@@ -122,8 +126,8 @@ document.getElementById('lesson').innerHTML=`<section class="goals">
     <div class="body">
       <div class="nums${long?' long':''}">${cells}</div>
       <p class="q">Combien ? <b>${lect(k.q)}</b></p>
-      <h4>Exemple</h4>
-      <div class="jp">${ruby(k.ex[0])}</div><div class="fr">${k.ex[1]}</div>
+      <h4>${exs.length>1?'Exemples':'Exemple'}</h4>
+      ${exs.map(([jp,fr])=>`<div class="jp">${ruby(jp)}</div><div class="fr">${fr}</div>`).join('')}
     </div>
   </details>`;}).join('');
 </script>

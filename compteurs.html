@@ -20,6 +20,14 @@
   @media (min-width:560px){.nums{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row;}}
   .nums div{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:17px;}
   .nums .n{flex:none;min-width:2.2em;font-size:13px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums;}
+  /* lectures longues (jours du mois) : plus petit, jamais coupé au milieu du mot */
+  .nums.long{gap:0 12px;}
+  .nums.long div{font-size:14px;gap:6px;}
+  .nums.long .n{min-width:1.6em;font-size:12px;}
+  .nums.long .nw{white-space:nowrap;}
+  @media (max-width:380px){.nums.long div{font-size:13px;}}
+  @media (min-width:560px){.nums.long{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media (min-width:900px){.nums.long{grid-template-columns:repeat(4,minmax(0,1fr));}}
   .nums .irr,.q .irr{color:var(--vermilion);font-weight:700;}
   .q{margin:10px 0 0;font-size:15px;}
   .q b{font-size:17px;}
@@ -84,8 +92,8 @@ const COMPTEURS = [
 {c:"分",t:"分 (ふん)",use:"minutes",
  r:["*いっぷん","にふん","*さんぷん","*よんぷん","ごふん","*ろっぷん","ななふん","*はっぷん","きゅうふん","*じゅっぷん"],plus:[[30,"さんじゅっぷん／はん"]],q:"*なんぷん",
  ex:["駅[えき]まで歩[ある]いて十分[じゅっぷん]です。","La gare est à dix minutes à pied."]},
-{c:"日",t:"日 (にち／か)",use:"jours du mois (11 et au-delà : nombre + にち, sauf 14, 20 et 24)",
- r:["*ついたち","*ふつか","*みっか","*よっか","*いつか","*むいか","*なのか","*ようか","*ここのか","*とおか"],plus:[[14,"*じゅうよっか"],[20,"*はつか"],[24,"*にじゅうよっか"]],q:"なんにち",
+{c:"日",t:"日 (にち／か)",use:"jours du mois, du 1er au 31 (11 et au-delà : nombre + にち, sauf 14, 20 et 24)",
+ r:["*ついたち","*ふつか","*みっか","*よっか","*いつか","*むいか","*なのか","*ようか","*ここのか","*とおか"],plus:[[11,"じゅういちにち"],[12,"じゅうににち"],[13,"じゅうさんにち"],[14,"*じゅうよっか"],[15,"じゅうごにち"],[16,"じゅうろくにち"],[17,"*じゅうしちにち"],[18,"じゅうはちにち"],[19,"*じゅうくにち"],[20,"*はつか"],[21,"にじゅういちにち"],[22,"にじゅうににち"],[23,"にじゅうさんにち"],[24,"*にじゅうよっか"],[25,"にじゅうごにち"],[26,"にじゅうろくにち"],[27,"*にじゅうしちにち"],[28,"にじゅうはちにち"],[29,"*にじゅうくにち"],[30,"さんじゅうにち"],[31,"さんじゅういちにち"]],q:"なんにち",
  ex:["誕生日[たんじょうび]は四月[しがつ]二十日[はつか]です。","Mon anniversaire est le 20 avril."]},
 {c:"月",t:"月 (がつ)",use:"mois de l'année",
  r:["いちがつ","にがつ","さんがつ","*しがつ","ごがつ","ろくがつ","*しちがつ","はちがつ","*くがつ","じゅうがつ"],plus:[[11,"じゅういちがつ"],[12,"じゅうにがつ"]],q:"なんがつ",
@@ -95,17 +103,24 @@ const COMPTEURS = [
  ex:["この本[ほん]は千円[せんえん]です。","Ce livre coûte mille yens."]}
 ];
 function ruby(s){return s.replace(/([一-鿿々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');}
-function lect(s){return s[0]==='*'?`<span class="irr">${s.slice(1)}</span>`:`<span>${s}</span>`;}
+function lect(s){
+  const irr=s[0]==='*', t=irr?s.slice(1):s;
+  // chaque variante (séparée par ／) reste sur une ligne
+  const body=t.split('／').map(x=>`<span class="nw">${x}</span>`).join('／<wbr>');
+  return irr?`<span class="irr">${body}</span>`:`<span>${body}</span>`;
+}
 document.getElementById('lesson').innerHTML=`<section class="goals">
     <h2>Comment compter</h2>
     <div class="jp">${ruby('りんごを三[みっ]つ買[か]います。')}</div>
     <div class="fr">Le nombre et son compteur se placent après la particule, juste avant le verbe. En rouge : les lectures irrégulières, à apprendre par cœur.</div>
   </section>`+COMPTEURS.map(k=>{
+  const all=k.r.map((r,i)=>[i+1,r]).concat(k.plus||[]);
+  const long=all.some(([,r])=>r.replace('*','').length>7);
   const cells=k.r.map((r,i)=>[i+1,r]).concat(k.plus||[]).map(([n,r])=>`<div><span class="n">${n}</span>${lect(r)}</div>`).join('');
   return `<details class="point">
     <summary><span class="num">${k.c}</span><span class="ttl">${k.t}<span class="use">${k.use}</span></span></summary>
     <div class="body">
-      <div class="nums">${cells}</div>
+      <div class="nums${long?' long':''}">${cells}</div>
       <p class="q">Combien ? <b>${lect(k.q)}</b></p>
       <h4>Exemple</h4>
       <div class="jp">${ruby(k.ex[0])}</div><div class="fr">${k.ex[1]}</div>

@@ -310,6 +310,7 @@ header .seal{
 .rules td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top;}
 .rules tr:last-child td{border-bottom:none;}
 .rules .r{font-size:14px;font-weight:700;color:var(--vermilion);}
+.rules .n{font-size:13.5px;line-height:1.45;color:var(--muted);margin:2px 0 2px;}
 .rules .e{display:flex;flex-direction:column;line-height:2;}
 .rules .e span{white-space:nowrap;}
 .rules rt{font-size:.5em;}

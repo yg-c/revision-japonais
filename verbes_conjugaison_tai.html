@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japonais">
+<meta name="theme-color" content="#fffbf2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<title>Verbes · forme たい</title>
+<link rel="stylesheet" href="cartes.css">
+</head>
+<body class="sec-verbes">
+<header>
+  <a class="home" href="index.html" aria-label="Accueil"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+  <h1>Verbes</h1>
+  <span class="seal">動詞</span>
+</header>
+
+<nav class="sheets main">
+  <a href="verbes.html">Feuilles</a>
+  <a href="verbes_conjugaison_dict.html" class="on">Conjugaison</a>
+</nav>
+<nav class="sheets sous">
+  <a href="verbes_conjugaison_dict.html">ます・辞書</a>
+  <a href="verbes_conjugaison.html">Forme て</a>
+  <a href="verbes_conjugaison_nai.html">Forme ない</a>
+  <a href="verbes_conjugaison_tai.html" class="on">Forme たい</a>
+</nav>
+
+<main class="conj">
+  <div class="exo">Forme <b>ます</b> → forme <b>たい</b></div>
+  <section class="rules">
+    <table>
+      <tr><th>Tous les groupes</th></tr>
+      <tr><td><div class="r">ます → たい</div><div class="n">Vouloir faire quelque chose. La même règle pour les trois groupes : on remplace seulement ます.</div></td></tr>
+      <tr><th>Groupe I</th></tr>
+      <tr><td><div class="e"><span>買[か]います → 買[か]いたい</span><span>行[い]きます → 行[い]きたい</span><span>飲[の]みます → 飲[の]みたい</span><span>帰[かえ]ります → 帰[かえ]りたい</span></div></td></tr>
+      <tr><th>Groupe II</th></tr>
+      <tr><td><div class="e"><span>食[た]べます → 食[た]べたい</span><span>見[み]ます → 見[み]たい</span><span>寝[ね]ます → 寝[ね]たい</span></div></td></tr>
+      <tr><th>Groupe III</th></tr>
+      <tr><td><div class="e"><span>勉強[べんきょう]します → 勉強[べんきょう]したい</span><span>来[き]ます → 来[き]たい</span></div></td></tr>
+    </table>
+  </section>
+
+  <div class="exo">たい se conjugue comme un adjectif en <b>い</b></div>
+  <section class="rules">
+    <table>
+      <tr><th>Les quatre formes</th></tr>
+      <tr><td><div class="r">Je veux</div><div class="e"><span>行[い]きたいです</span></div></td></tr>
+      <tr><td><div class="r">Je ne veux pas</div><div class="e"><span>行[い]きたくないです</span></div></td></tr>
+      <tr><td><div class="r">Je voulais</div><div class="e"><span>行[い]きたかったです</span></div></td></tr>
+      <tr><td><div class="r">Je ne voulais pas</div><div class="e"><span>行[い]きたくなかったです</span></div></td></tr>
+      <tr><th>La particule de l'objet</th></tr>
+      <tr><td><div class="r">を ou が</div><div class="n">Les deux sont justes. Les autres particules (へ, に, と, で) ne changent pas.</div><div class="e"><span>水[みず]を 飲[の]みたいです。</span><span>水[みず]が 飲[の]みたいです。</span><span>日本[にほん]へ 行[い]きたいです。</span></div></td></tr>
+    </table>
+  </section>
+
+  <div class="exo">Pièges</div>
+  <section class="rules">
+    <table>
+      <tr><th>À qui s'applique たい</th></tr>
+      <tr><td><div class="r">Seulement « je », ou « tu » dans une question</div><div class="n">On ne l'utilise pas pour dire ce que veut une autre personne.</div><div class="e"><span>わたしは 寿司[すし]が 食[た]べたいです。</span><span>何[なに]が 食[た]べたいですか。</span></div></td></tr>
+      <tr><td><div class="r">Pas pour proposer ou inviter</div><div class="n">Demander 〜たいですか à quelqu'un qu'on doit respecter est impoli. On propose avec ませんか ou いかがですか.</div><div class="e"><span>コーヒーを 飲[の]みませんか。</span><span>コーヒーは いかがですか。</span></div></td></tr>
+      <tr><th>たい ou ほしい</th></tr>
+      <tr><td><div class="r">Verbe + たい · nom + が ほしい</div><div class="e"><span>車[くるま]を 買[か]いたいです。</span><span>車[くるま]が ほしいです。</span></div></td></tr>
+      <tr><td><div class="r">です reste, だ ne s'ajoute jamais</div><div class="n">Comme pour un adjectif en い. En style familier, la phrase finit par たい.</div><div class="e"><span>早[はや]く 帰[かえ]りたい。</span></div></td></tr>
+    </table>
+  </section>
+</main>
+
+<script>
+function ruby(s){return s.replace(/([一-鿿々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');}
+document.querySelectorAll('.rules td').forEach(td=>td.innerHTML=ruby(td.innerHTML));
+</script>
+</body>
+</html>

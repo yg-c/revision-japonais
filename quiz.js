@@ -8,13 +8,17 @@
    - main   {fr, a:jp, note?}                        on écrit à la main, puis on se corrige soi-même
    Chaque question a aussi tag:"Grammaire" ou "Vocabulaire".
    Notation japonaise comme dans grammaire.js : 漢字[よみ] et {te:mot coloré}.
-   Les réponses tapées sont acceptées en kanji ou en kana (吸わないで = すわないで). */
+   Les réponses tapées sont acceptées en kanji ou en kana (吸わないで = すわないで).
+   Quand le clavier japonais propose souvent un autre kanji de même lecture, l'ajouter dans a :
+   a:["押[お]さないで","推さないで"]. La première réponse est celle qu'on affiche. */
 
 function ruby(s){return s.replace(/([一-鿿々]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');}
 function jp(s){return ruby(s).replace(/\{(\w+):([^}]*)\}/g,'<span class="k-$1">$2</span>');}
 function plain(s){return s.replace(/\[[^\]]+\]/g,'').replace(/\{\w+:([^}]*)\}/g,'$1');}
-/* On ignore espaces et ponctuation ; NFKC met chiffres et lettres pleine largeur en forme simple. */
-function norm(s){return s.normalize('NFKC').replace(/[\s。、.,!?…「」・]/g,'');}
+/* On ignore espaces et ponctuation ; NFKC met chiffres et lettres pleine largeur en forme simple ;
+   les katakana sont lus comme des hiragana (le clavier convertit parfois ぬが en ヌガ). */
+function norm(s){return s.normalize('NFKC').replace(/[\s。、.,!?…「」・]/g,'')
+  .replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));}
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 /* 写真[しゃしん]を撮[と]る → /^(?:写真|しゃしん)を(?:撮|と)る$/ */
 function pattern(a){
@@ -99,8 +103,15 @@ function show(){
   if(input){
     for(const [k,v] of [['autocomplete','off'],['autocorrect','off'],['autocapitalize','off'],['spellcheck','false']])input.setAttribute(k,v);
     input.focus({preventScroll:true});
-    // Entrée valide, sauf quand elle sert à confirmer la conversion du clavier japonais
-    input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(!input.readOnly)q.querySelector('.go').click();}});
+    // Entrée valide, sauf quand elle sert à confirmer la conversion du clavier japonais.
+    // Safari envoie cette touche juste après la fin de la conversion : on l'ignore pendant 300 ms.
+    let conv=false,fin=0;
+    input.addEventListener('compositionstart',()=>{conv=true;});
+    input.addEventListener('compositionend',()=>{conv=false;fin=Date.now();});
+    input.addEventListener('keydown',e=>{
+      if(e.key!=='Enter')return;
+      if(conv||e.isComposing||e.keyCode===229||Date.now()-fin<300)return;
+      e.preventDefault();if(!input.readOnly)q.querySelector('.go').click();});
   }
   if(it.t==='qcm')q.querySelector('.opts').addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -123,7 +134,9 @@ function check(q,it){
   if(it.t==='trou'||it.t==='phrase'){
     const v=q.querySelector('input').value;
     if(norm(v)==='')return q.querySelector('input').focus();
-    ok=accepte(v,it.a);q.querySelector('input').readOnly=true;
+    // trou : on accepte aussi la réponse tapée avec la suite (ou toute la phrase)
+    const rep=it.t==='trou'?it.a.flatMap(a=>[a,a+it.apres,it.avant+a+it.apres]):it.a;
+    ok=accepte(v,rep);q.querySelector('input').readOnly=true;
   }else if(it.t==='qcm'){
     const sel=q.querySelector('.opts .sel');if(!sel)return;
     ok=+sel.dataset.i===it.ok;

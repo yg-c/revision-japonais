@@ -5,7 +5,7 @@
  * - activate : supprime les caches des versions précédentes.
  * Quand on ajoute ou renomme une page, un dessin ou un fichier :
  * l'ajouter à ASSETS et augmenter VERSION. */
-const VERSION='2026-12-23-1';
+const VERSION='2026-12-23-2';
 const CACHE='revision-japonais-'+VERSION;
 const ASSETS=[
   './',
@@ -26,6 +26,7 @@ const ASSETS=[
   'grammaire_14.html',
   'grammaire_15.html',
   'grammaire_16.html',
+  'grammaire_17.html',
   'icons/apple-touch-icon.png',
   'icons/favicon-32.png',
   'icons/icon-192.png',

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japonais">
+<meta name="theme-color" content="#fffbf2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<title>Grammaire 17</title>
+<link rel="stylesheet" href="cartes.css">
+<link rel="stylesheet" href="grammaire.css">
+</head>
+<body class="sec-grammaire">
+<header>
+  <a class="home" href="index.html" aria-label="Accueil"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+  <h1>Grammaire</h1>
+  <span class="seal">文法</span>
+</header>
+
+<nav class="sheets" id="chapters"></nav>
+
+<main id="lesson"></main>
+
+<script>
+const LESSON = {
+chapter:17,
+points:[
+{
+  title:"V ないで ください",
+  struct:["V{te:ない}　{adj:で ください}。"],
+  expl:"<b>Demander de ne pas faire</b> quelque chose : « ne … pas, s'il vous plaît ». On prend la forme ない telle quelle et on ajoute で ください. C'est une <b>demande</b>, plus douce que l'interdiction 〜ては いけません du chapitre 15, qui énonce une règle. On donne souvent la raison avant, avec 〜から.",
+  ex:[
+    {jp:"ここでたばこを{te:吸[す]わない}{adj:で ください}。",fr:"Ne fumez pas ici, s'il vous plaît."},
+    {jp:"ここで写真[しゃしん]を{te:撮[と]らない}{adj:で ください}。",fr:"Ne prenez pas de photos ici, s'il vous plaît."},
+    {jp:"危[あぶ]ないです{kara:から}、{te:押[お]さない}{adj:で ください}。",fr:"C'est dangereux, alors ne poussez pas, s'il vous plaît."},
+    {jp:"大丈夫[だいじょうぶ]です{kara:から}、{te:心配[しんぱい]しない}{adj:で ください}。",fr:"Tout va bien, alors ne vous inquiétez pas."},
+    {jp:"大切[たいせつ]な書類[しょるい]です{kara:から}、{te:なくさない}{adj:で ください}。",fr:"C'est un document important, alors ne le perdez pas, s'il vous plaît."}
+  ],
+  drill:{title:"【練習[れんしゅう]】",
+  items:[
+    {prompt:"ここに車[くるま]を止[と]めます",a:"ここに車[くるま]を{te:止[と]めない}{adj:で ください}。",fr:"Ne vous garez pas ici, s'il vous plaît."},
+    {prompt:"パスポートを忘[わす]れます",a:"パスポートを{te:忘[わす]れない}{adj:で ください}。",fr:"N'oubliez pas votre passeport, s'il vous plaît."},
+    {prompt:"ここで靴[くつ]を脱[ぬ]ぎます",a:"ここで靴[くつ]を{te:脱[ぬ]がない}{adj:で ください}。",fr:"N'enlevez pas vos chaussures ici, s'il vous plaît."},
+    {prompt:"熱[ねつ]があります・おふろに入[はい]ります",a:"熱[ねつ]があります{kara:から}、おふろに{te:入[はい]らない}{adj:で ください}。",fr:"Vous avez de la fièvre, alors ne prenez pas de bain, s'il vous plaît."},
+    {prompt:"あしたは休[やす]みです・来[き]ます",a:"あしたは休[やす]みです{kara:から}、{te:来[こ]ない}{adj:で ください}。",fr:"Demain c'est fermé, alors ne venez pas, s'il vous plaît."}
+  ]}
+},
+{
+  title:"V なければ なりません",
+  struct:["V{te:な}<s>い</s>　→　V{te:な}{adj:ければ なりません}。"],
+  expl:"<b>Obligation</b> : « il faut…, je dois… ». On part de la forme ない, on enlève le <b>い</b> final et on ajoute <b>ければ なりません</b>. Attention : malgré les deux négations, le sens est <b>affirmatif</b> (mot à mot « si on ne fait pas, ça ne va pas »). L'obligation vient d'une règle ou des circonstances, pas d'un ordre donné à quelqu'un.",
+  ex:[
+    {jp:"薬[くすり]を{te:飲[の]まな}{adj:ければ なりません}。",fr:"Je dois prendre un médicament."},
+    {jp:"毎日[まいにち]１時間[じかん]{te:残業[ざんぎょう]しな}{adj:ければ なりません}。",fr:"Je dois faire une heure supplémentaire chaque jour."},
+    {jp:"日本[にほん]のうちでは靴[くつ]を{te:脱[ぬ]がな}{adj:ければ なりません}。",fr:"Dans une maison japonaise, il faut enlever ses chaussures."},
+    {jp:"あしたは８時[じ]に会社[かいしゃ]へ{te:来[こ]な}{adj:ければ なりません}。",fr:"Demain, je dois venir au bureau à 8 heures."},
+    {jp:"{q:いつまでに}レポートを{te:出[だ]さな}{adj:ければ なりません}か。…金曜日[きんようび]までに{te:出[だ]さな}{adj:ければ なりません}。",fr:"Jusqu'à quand faut-il remettre le rapport ? … Il faut le remettre d'ici vendredi."}
+  ],
+  drill:{title:"【練習[れんしゅう]】",
+  items:[
+    {prompt:"お金[かね]を払[はら]います",a:"お金[かね]を{te:払[はら]わな}{adj:ければ なりません}。",fr:"Il faut payer."},
+    {prompt:"図書館[としょかん]に本[ほん]を返[かえ]します",a:"図書館[としょかん]に本[ほん]を{te:返[かえ]さな}{adj:ければ なりません}。",fr:"Je dois rendre le livre à la bibliothèque."},
+    {prompt:"漢字[かんじ]を覚[おぼ]えます",a:"漢字[かんじ]を{te:覚[おぼ]えな}{adj:ければ なりません}。",fr:"Je dois mémoriser les kanji."},
+    {prompt:"来週[らいしゅう]東京[とうきょう]へ出張[しゅっちょう]します",a:"来週[らいしゅう]東京[とうきょう]へ{te:出張[しゅっちょう]しな}{adj:ければ なりません}。",fr:"La semaine prochaine, je dois partir en voyage d'affaires à Tokyo."},
+    {prompt:"パスポートを持[も]って行[い]きます",a:"パスポートを{te:持[も]って行[い]かな}{adj:ければ なりません}。",fr:"Il faut emporter son passeport."},
+    {prompt:"何時[なんじ]に出[で]かけますか（７時[じ]）",q:"{q:何時[なんじ]}に{te:出[で]かけな}{adj:ければ なりません}か。",a:"…７時[じ]に{te:出[で]かけな}{adj:ければ なりません}。",fr:"À quelle heure faut-il partir ? … Il faut partir à 7 heures."}
+  ]}
+}
+]};
+</script>
+<script src="grammaire.js"></script>
+</body>
+</html>

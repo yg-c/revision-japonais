@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japonais">
+<meta name="theme-color" content="#fffbf2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<title>Quiz 17</title>
+<link rel="stylesheet" href="cartes.css">
+<link rel="stylesheet" href="grammaire.css">
+<link rel="stylesheet" href="quiz.css">
+</head>
+<body class="sec-quiz">
+<header>
+  <a class="home" href="index.html" aria-label="Accueil"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+  <h1>Quiz · chapitre 17</h1>
+  <span class="seal">練習</span>
+</header>
+
+<nav class="sheets" id="modes"></nav>
+
+<main id="quiz"></main>
+
+<script>
+const G="Grammaire", V="Vocabulaire";
+const QUIZ = {
+chapter:17,
+modes:[
+{id:"trous", label:"Texte à trous", sub:"au clavier", items:[
+  {t:"trou",tag:G,fr:"Ne fumez pas ici, s'il vous plaît.",avant:"ここでたばこを",apres:"ください。",indice:"吸[す]います",a:["吸[す]わないで"]},
+  {t:"trou",tag:G,fr:"C'est dangereux, alors ne poussez pas, s'il vous plaît.",avant:"危[あぶ]ないですから、",apres:"ください。",indice:"押[お]します",a:["押[お]さないで"]},
+  {t:"trou",tag:G,fr:"Tout va bien, alors ne vous inquiétez pas.",avant:"大丈夫[だいじょうぶ]ですから、",apres:"ください。",indice:"心配[しんぱい]します",a:["心配[しんぱい]しないで"]},
+  {t:"trou",tag:G,fr:"Je dois prendre un médicament.",avant:"薬[くすり]を",apres:"なりません。",indice:"飲[の]みます",a:["飲[の]まなければ"]},
+  {t:"trou",tag:G,fr:"Demain, je dois venir au bureau à 8 heures.",avant:"あしたは８時[じ]に会社[かいしゃ]へ",apres:"なりません。",indice:"来[き]ます",a:["来[こ]なければ"]},
+  {t:"trou",tag:G,fr:"Je dois remettre le rapport d'ici vendredi.",avant:"金曜日[きんようび]までにレポートを",apres:"なりません。",indice:"出[だ]します",a:["出[だ]さなければ"]},
+  {t:"trou",tag:V,fr:"Ne perdez pas votre passeport, s'il vous plaît.",avant:"パスポートを",apres:"ないでください。",indice:"« perdre », à la forme ない sans ない",a:["なくさ"]},
+  {t:"trou",tag:V,fr:"Dans une maison japonaise, il faut enlever ses chaussures.",avant:"日本[にほん]のうちでは靴[くつ]を",apres:"なければなりません。",indice:"« enlever », à la forme ない sans ない",a:["脱[ぬ]が"]}
+]},
+{id:"phrases", label:"Phrase complète", sub:"au clavier", items:[
+  {t:"phrase",tag:G,fr:"Ne prenez pas de photos ici, s'il vous plaît.",indice:"ここ・写真[しゃしん]・撮[と]ります",a:["ここで写真[しゃしん]を撮[と]らないでください"]},
+  {t:"phrase",tag:G,fr:"N'oubliez pas votre passeport, s'il vous plaît.",indice:"パスポート・忘[わす]れます",a:["パスポートを忘[わす]れないでください"]},
+  {t:"phrase",tag:G,fr:"Ne vous inquiétez pas.",indice:"心配[しんぱい]します",a:["心配[しんぱい]しないでください"]},
+  {t:"phrase",tag:G,fr:"Je dois rendre le livre.",indice:"本[ほん]・返[かえ]します",a:["本[ほん]を返[かえ]さなければなりません"]},
+  {t:"phrase",tag:G,fr:"Je dois prendre un médicament.",indice:"薬[くすり]・飲[の]みます",a:["薬[くすり]を飲[の]まなければなりません"]},
+  {t:"phrase",tag:G,fr:"Aujourd'hui, je dois faire des heures supplémentaires.",indice:"今日[きょう]・残業[ざんぎょう]します",a:["今日[きょう]は残業[ざんぎょう]しなければなりません","今日[きょう]残業[ざんぎょう]しなければなりません"]}
+]},
+{id:"doigt", label:"Au doigt", sub:"QCM et mots à ordonner", items:[
+  {t:"qcm",tag:V,q:"残業[ざんぎょう]します",ok:0,opts:["faire des heures supplémentaires","partir en voyage d'affaires","s'inquiéter","remettre un rapport"]},
+  {t:"qcm",tag:V,q:"« rendre »",ok:0,opts:["返[かえ]します","払[はら]います","出[だ]します","脱[ぬ]ぎます"]},
+  {t:"qcm",tag:V,q:"« important, précieux »",ok:0,opts:["大切[たいせつ]な","大丈夫[だいじょうぶ]な","危[あぶ]ない","心配[しんぱい]な"]},
+  {t:"qcm",tag:G,q:"脱[ぬ]ぎます → forme ない ?",ok:0,opts:["脱[ぬ]がない","脱[ぬ]ぎない","脱[ぬ]がらない","脱[ぬ]いない"],note:"Groupe I : ぎ → が, puis ない."},
+  {t:"qcm",tag:G,q:"薬[くすり]を飲[の]まなければなりません。",ok:0,opts:["Je dois prendre le médicament.","Je ne dois pas prendre le médicament.","Ne prenez pas le médicament, s'il vous plaît.","Je peux prendre le médicament."],note:"Deux négations, mais le sens est affirmatif : une obligation."},
+  {t:"qcm",tag:G,q:"危[あぶ]ないですから、ここに＿＿＿。",fr:"C'est dangereux, alors n'entrez pas ici.",ok:0,opts:["入[はい]らないでください","入[はい]らなければなりません","入[はい]ってください","入[はい]ってもいいです"]},
+  {t:"ordre",tag:G,fr:"Ne perdez pas ce document important, s'il vous plaît.",mots:["この","大切[たいせつ]な","書類[しょるい]を","なくさないで","ください"]},
+  {t:"ordre",tag:G,fr:"Ici, il faut enlever ses chaussures.",mots:["ここで","靴[くつ]を","脱[ぬ]がなければ","なりません"],alt:["靴をここで脱がなければなりません"]},
+  {t:"ordre",tag:G,fr:"La semaine prochaine, je dois partir en voyage d'affaires à Tokyo.",mots:["来週[らいしゅう]","東京[とうきょう]へ","出張[しゅっちょう]しなければ","なりません"]}
+]},
+{id:"main", label:"À la main", sub:"doigt ou Apple Pencil", items:[
+  {t:"main",tag:V,fr:"sortir (de chez soi)",a:"出[で]かけます"},
+  {t:"main",tag:V,fr:"prendre un bain",a:"おふろに入[はい]ります"},
+  {t:"main",tag:V,fr:"prendre un médicament",a:"薬[くすり]を飲[の]みます",note:"prendre un médicament — 薬 peut s'écrire en hiragana : くすり"},
+  {t:"main",tag:V,fr:"apporter (quelque chose)",a:"持[も]って来[き]ます"},
+  {t:"main",tag:G,fr:"Ne fumez pas, s'il vous plaît.",a:"たばこを吸[す]わないでください。"},
+  {t:"main",tag:G,fr:"Je dois payer.",a:"払[はら]わなければなりません。"}
+]}
+]};
+</script>
+<script src="quiz.js"></script>
+</body>
+</html>

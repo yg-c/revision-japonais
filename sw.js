@@ -5,7 +5,7 @@
  * - activate : supprime les caches des versions précédentes.
  * Quand on ajoute ou renomme une page, un dessin ou un fichier :
  * l'ajouter à ASSETS et augmenter VERSION. */
-const VERSION='2026-12-21-1';
+const VERSION='2026-12-23-1';
 const CACHE='revision-japonais-'+VERSION;
 const ASSETS=[
   './',
@@ -200,6 +200,17 @@ const ASSETS=[
   'images/vocabulaire/17/06.jpg',
   'images/vocabulaire/17/07.jpg',
   'images/vocabulaire/17/08.jpg',
+  'images/vocabulaire/17/09.jpg',
+  'images/vocabulaire/17/10.jpg',
+  'images/vocabulaire/17/11.jpg',
+  'images/vocabulaire/17/12.jpg',
+  'images/vocabulaire/17/13.jpg',
+  'images/vocabulaire/17/14.jpg',
+  'images/vocabulaire/17/15.jpg',
+  'images/vocabulaire/17/16.jpg',
+  'images/vocabulaire/17/17.jpg',
+  'images/vocabulaire/17/18.jpg',
+  'images/vocabulaire/17/19.jpg',
   'index.html',
   'manifest.webmanifest',
   'particules.html',

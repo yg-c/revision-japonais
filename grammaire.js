@@ -17,13 +17,12 @@ function jp(s){
 }
 
 /* Chapitres disponibles : un bouton par page grammaire_NN.html.
-   Ajouter le numéro ici quand on crée une nouvelle page. */
-const CHAPITRES=[10,11,12,13,14,15,16,17];
+   La liste est dans chapitres.js (chargé avant ce script). */
 function renderChapters(current){
   const nav=document.getElementById('chapters');
   if(!nav)return;
   nav.classList.add('chapters');
-  nav.innerHTML='<span class="lbl">Chapitre</span>'+CHAPITRES.map(n=>
+  nav.innerHTML='<span class="lbl">Chapitre</span>'+CHAPITRES.grammaire.map(n=>
     `<a href="grammaire_${n}.html"${n===current?' class="on" aria-current="page"':''}>${n}</a>`).join('');
 }
 

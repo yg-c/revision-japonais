@@ -3,15 +3,16 @@
  * - fetch    : pages, styles et scripts viennent du réseau quand il répond (sinon du cache) ;
  *              les images viennent du cache, mis à jour en arrière-plan.
  * - activate : supprime les caches des versions précédentes.
- * Quand on ajoute ou renomme une page, un dessin ou un fichier :
+ * Quand on ajoute ou renomme une page (nouveau chapitre : voir aussi chapitres.js), un dessin ou un fichier :
  * l'ajouter à ASSETS et augmenter VERSION. */
-const VERSION='2026-12-23-4';
+const VERSION='2026-12-23-5';
 const CACHE='revision-japonais-'+VERSION;
 const ASSETS=[
   './',
   'adjectifs.html',
   'cartes.css',
   'cartes.js',
+  'chapitres.js',
   'compteurs.html',
   'fiches_kanji.html',
   'fonts/zen-maru-gothic-500.woff2',

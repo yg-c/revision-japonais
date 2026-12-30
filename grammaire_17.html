@@ -69,6 +69,30 @@ points:[
     {prompt:"パスポートを持[も]って行[い]きます",a:"パスポートを{te:持[も]って行[い]かな}{adj:ければ なりません}。",fr:"Il faut emporter son passeport."},
     {prompt:"何時[なんじ]に出[で]かけますか（７時[じ]）",q:"{q:何時[なんじ]}に{te:出[で]かけな}{adj:ければ なりません}か。",a:"…７時[じ]に{te:出[で]かけな}{adj:ければ なりません}。",fr:"À quelle heure faut-il partir ? … Il faut partir à 7 heures."}
   ]}
+},
+{
+  title:"まで と までに",
+  struct:["時間[じかん]　{kara:まで}　V（続[つづ]く）。","時間[じかん]　{p:までに}　V（一回[いっかい]）。"],
+  expl:"<b>{kara:まで}</b> = « jusqu'à » : l'action ou l'état <b>dure sans interruption</b> jusqu'à ce moment (います, 働きます, 待ちます, 寝ます…). <b>{p:までに}</b> = « d'ici, avant, au plus tard » : c'est une <b>date limite</b> ; l'action se fait <b>une fois</b>, à n'importe quel moment avant (出します, 返します, 帰ります, 出ます…). Test : si on peut dire « pendant tout ce temps », c'est まで ; si on peut dire « au plus tard », c'est までに. Le moment indiqué est inclus dans le délai.",
+  ex:[
+    {jp:"あした{p:までに}本[ほん]を{te:返[かえ]さな}{adj:ければ なりません}。",fr:"Je dois rendre le livre d'ici demain."},
+    {jp:"10時[じ]{kara:まで}家[いえ]に{te:いな}{adj:ければ なりません}。",fr:"Je dois rester à la maison jusqu'à 10 heures. (tout ce temps)"},
+    {jp:"10時[じ]{p:までに}家[いえ]を{te:出[で]な}{adj:ければ なりません}。",fr:"Je dois quitter la maison à 10 heures au plus tard. (une fois, avant la limite)"},
+    {jp:"５時[じ]{kara:まで}会社[かいしゃ]で働[はたら]きます。",fr:"Je travaille au bureau jusqu'à 5 heures."},
+    {jp:"５時[じ]{p:までに}会社[かいしゃ]へ帰[かえ]ります。",fr:"Je rentre au bureau avant 5 heures."},
+    {jp:"{q:いつまでに}レポートを{te:出[だ]さな}{adj:ければ なりません}か。…金曜日[きんようび]{p:までに}出[だ]してください。",fr:"Pour quand faut-il remettre le rapport ? … Remettez-le d'ici vendredi, s'il vous plaît."}
+  ],
+  drill:{title:"【練習[れんしゅう]】「まで」・「までに」と「〜なければなりません」を使[つか]って、言[い]いましょう。",
+  items:[
+    {prompt:"きょう・レポートを出[だ]します",a:"きょう{p:までに}レポートを{te:出[だ]さな}{adj:ければ なりません}。",fr:"Je dois remettre le rapport aujourd'hui au plus tard."},
+    {prompt:"今月[こんげつ]・借金[しゃっきん]・返[かえ]します",a:"今月[こんげつ]{p:までに}借金[しゃっきん]を{te:返[かえ]さな}{adj:ければ なりません}。",fr:"Je dois rembourser ma dette d'ici la fin du mois."},
+    {prompt:"８時[じ]・帰[かえ]ります",a:"８時[じ]{p:までに}{te:帰[かえ]らな}{adj:ければ なりません}。",fr:"Je dois rentrer avant 8 heures."},
+    {prompt:"あさって・漢字[かんじ]・30・覚[おぼ]えます",a:"あさって{p:までに}漢字[かんじ]を30{te:覚[おぼ]えな}{adj:ければ なりません}。",fr:"Je dois mémoriser 30 kanji d'ici après-demain."},
+    {prompt:"10時[じ]・シャワーを浴[あ]びます",a:"10時[じ]{p:までに}シャワーを{te:浴[あ]びな}{adj:ければ なりません}。",fr:"Je dois prendre ma douche avant 10 heures."},
+    {prompt:"７時[じ]・残業[ざんぎょう]します",a:"７時[じ]{kara:まで}{te:残業[ざんぎょう]しな}{adj:ければ なりません}。",fr:"Je dois faire des heures supplémentaires jusqu'à 7 heures. (l'action dure)"},
+    {prompt:"９月[がつ]・この家[うち]・売[う]ります",a:"９月[がつ]{p:までに}この家[うち]を{te:売[う]らな}{adj:ければ なりません}。",fr:"Je dois vendre cette maison d'ici septembre."},
+    {prompt:"あした・働[はたら]きます",a:"あした{kara:まで}{te:働[はたら]かな}{adj:ければ なりません}。",fr:"Je dois travailler jusqu'à demain. (l'action dure)"}
+  ]}
 }
 ]};
 </script>
